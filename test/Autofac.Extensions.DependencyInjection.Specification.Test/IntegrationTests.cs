@@ -11,7 +11,7 @@ using Integration.Net10;
 using Integration.Net8;
 #endif
 
-namespace Autofac.Extensions.DependencyInjection.Integration.Test;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 public class IntegrationTests : IClassFixture<WebApplicationFactory<Startup>>
 {
