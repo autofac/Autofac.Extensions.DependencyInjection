@@ -13,9 +13,9 @@ using Integration.Net8;
 
 namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public class IntegrationTests : IClassFixture<WebApplicationFactory<Startup>>
+public class HostingTests : IClassFixture<WebApplicationFactory<Startup>>
 {
-    public IntegrationTests(WebApplicationFactory<Startup> appFactory)
+    public HostingTests(WebApplicationFactory<Startup> appFactory)
     {
         AppFactory = appFactory;
     }
@@ -26,7 +26,7 @@ public class IntegrationTests : IClassFixture<WebApplicationFactory<Startup>>
     }
 
     [Fact]
-    public async Task GetDate()
+    public async Task ControllerResolvesDependencyRegisteredInConfigureContainer()
     {
         var client = AppFactory.CreateClient();
         var response = await client.GetAsync(new Uri("/Date", UriKind.Relative));
