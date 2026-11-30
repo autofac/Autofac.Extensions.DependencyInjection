@@ -3,10 +3,10 @@
 
 namespace Autofac.Extensions.DependencyInjection.Test;
 
-public class AutofacServiceProviderFactoryTestsSplit
+public class AutofacServiceProviderFactoryTests
 {
     [Fact]
-    public void CreateServiceProviderThrowsWhenProvidedNullContainerBuilder()
+    public void CreateServiceProvider_NullContainerBuilder()
     {
         var factory = new AutofacServiceProviderFactory();
 

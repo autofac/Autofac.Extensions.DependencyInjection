@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public sealed class ServiceCollectionExtensionsTests
+public sealed class AddAutofacTests
 {
     [Fact]
     public void AddAutofacReturnsProvidedServiceCollection()
@@ -18,7 +18,7 @@ public sealed class ServiceCollectionExtensionsTests
     }
 
     [Fact]
-    public void AddAutofacPassesConfigurationActionToAutofacServiceProviderFactory()
+    public void AddAutofacAppliesConfigurationAction()
     {
         var collection = new ServiceCollection();
 

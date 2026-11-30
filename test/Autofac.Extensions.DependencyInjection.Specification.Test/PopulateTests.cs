@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 
 namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public class AutofacRegistrationTests
+public class PopulateTests
 {
     [Fact]
     public void PopulateRegistersServiceProvider()
@@ -22,7 +22,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CorrectServiceProviderIsRegistered()
+    public void PopulateRegistersAutofacServiceProvider()
     {
         var builder = new ContainerBuilder();
         builder.Populate(Enumerable.Empty<ServiceDescriptor>());
@@ -52,7 +52,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRegisterTransientService()
+    public void TransientDescriptorsAreNotShared()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);
@@ -65,7 +65,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRegisterSingletonService()
+    public void SingletonDescriptorsAreSharedInRootScope()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
@@ -78,7 +78,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRebaseSingletonServiceToNamedLifetimeScope()
+    public void SingletonDescriptorsRebaseToNamedLifetimeScope()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
@@ -91,7 +91,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRegisterScopedService()
+    public void ScopedDescriptorsAreSharedPerScope()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Scoped);
@@ -104,7 +104,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRegisterGenericService()
+    public void OpenGenericDescriptorsAreResolvable()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IList<>), typeof(List<>), ServiceLifetime.Scoped);
@@ -115,7 +115,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanRegisterFactoryService()
+    public void FactoryDescriptorsOfferFuncRelationship()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), sp => new Service(), ServiceLifetime.Transient);
@@ -148,7 +148,7 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
-    public void CanGenerateFactoryService()
+    public void TransientDescriptorsOfferFuncRelationship()
     {
         var builder = new ContainerBuilder();
         var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);

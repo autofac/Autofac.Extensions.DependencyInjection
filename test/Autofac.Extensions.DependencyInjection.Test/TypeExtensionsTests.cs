@@ -6,7 +6,7 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public class TypeExtensionsTests
 {
     [Fact]
-    public void IsCollectionCachesLookups()
+    public void IsCollection_RepeatedCalls()
     {
         var type = typeof(IReadOnlyList<int>);
 
@@ -24,7 +24,7 @@ public class TypeExtensionsTests
     [InlineData(typeof(ICollection<int>))]
     [InlineData(typeof(IReadOnlyCollection<int>))]
     [InlineData(typeof(IReadOnlyList<int>))]
-    public void IsCollectionSupportedCollectionTypes(Type type)
+    public void IsCollection_SupportedCollectionTypes(Type type)
     {
         Assert.True(type.IsCollection());
     }
@@ -34,7 +34,7 @@ public class TypeExtensionsTests
     [InlineData(typeof(List<int>))]
     [InlineData(typeof(Dictionary<string, string>))]
     [InlineData(typeof(IEnumerable<>))]
-    public void IsCollectionUnsupportedTypes(Type type)
+    public void IsCollection_UnsupportedTypes(Type type)
     {
         Assert.False(type.IsCollection());
     }

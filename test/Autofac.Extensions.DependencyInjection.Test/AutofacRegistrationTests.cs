@@ -5,22 +5,22 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Extensions.DependencyInjection.Test;
 
-public class AutofacRegistrationTestsSplit
+public class AutofacRegistrationTests
 {
     [Fact]
-    public void PopulateThrowsForNullBuilder()
+    public void Populate_NullBuilder()
     {
         Assert.Throws<ArgumentNullException>(() => AutofacRegistration.Populate(null!, Enumerable.Empty<ServiceDescriptor>()));
     }
 
     [Fact]
-    public void PopulateThrowsForNullDescriptors()
+    public void Populate_NullDescriptors()
     {
         Assert.Throws<ArgumentNullException>(() => new ContainerBuilder().Populate(null!));
     }
 
     [Fact]
-    public void ServiceScopeFactoryIsRegistered()
+    public void Populate_EmptyDescriptors()
     {
         var builder = new ContainerBuilder();
         builder.Populate(Enumerable.Empty<ServiceDescriptor>());
@@ -30,7 +30,7 @@ public class AutofacRegistrationTestsSplit
     }
 
     [Fact]
-    public void PopulateDoesNotAddKeyedServiceMiddlewareMoreThanOnce()
+    public void Populate_CalledTwice()
     {
         var builder = new ContainerBuilder();
         builder.Populate([]);

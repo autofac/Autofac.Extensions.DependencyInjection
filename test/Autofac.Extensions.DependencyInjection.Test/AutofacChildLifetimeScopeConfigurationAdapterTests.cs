@@ -6,7 +6,7 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public sealed class AutofacChildLifetimeScopeConfigurationAdapterTests
 {
     [Fact]
-    public void AddMultipleConfigurationContainsConfigurations()
+    public void Add_MultipleConfigurations()
     {
         var adapter = new AutofacChildLifetimeScopeConfigurationAdapter();
         adapter.Add(builder => { });
@@ -16,6 +16,6 @@ public sealed class AutofacChildLifetimeScopeConfigurationAdapterTests
     }
 
     [Fact]
-    public void AddNullConfigurationThrows()
+    public void Add_NullConfiguration()
         => Assert.Throws<ArgumentNullException>(() => new AutofacChildLifetimeScopeConfigurationAdapter().Add(null!));
 }

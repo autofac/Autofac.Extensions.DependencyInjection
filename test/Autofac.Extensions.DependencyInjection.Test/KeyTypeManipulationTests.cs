@@ -8,24 +8,24 @@ using System.Net;
 
 namespace Autofac.Extensions.DependencyInjection.Test;
 
-public class KeyTypeManipulationFixture
+public class KeyTypeManipulationTests
 {
     [Fact]
-    public void ChangeToCompatibleTypeAllowsNullMemberInfo()
+    public void ChangeToCompatibleType_NullMemberInfo()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType("123", typeof(int), (System.Reflection.MemberInfo)null!);
         Assert.Equal(123, actual);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeAllowsNullParameterInfo()
+    public void ChangeToCompatibleType_NullParameterInfo()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType("123", typeof(int), (System.Reflection.ParameterInfo)null!);
         Assert.Equal(123, actual);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeLooksForTryParseMethod()
+    public void ChangeToCompatibleType_TypeWithTryParse()
     {
         var address = "127.0.0.1";
         var value = KeyTypeManipulation.ChangeToCompatibleType(address, typeof(IPAddress));
@@ -33,35 +33,35 @@ public class KeyTypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeNoConversionNeeded()
+    public void ChangeToCompatibleType_ValueAlreadyCompatible()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType(15, typeof(int));
         Assert.Equal(15, actual);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeNullDestinationType()
+    public void ChangeToCompatibleType_NullDestinationType()
     {
         var ex = Assert.Throws<ArgumentNullException>(() => KeyTypeManipulation.ChangeToCompatibleType("15", null!));
         Assert.Equal("destinationType", ex.ParamName);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeNullReferenceType()
+    public void ChangeToCompatibleType_NullValueForReferenceType()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType(null, typeof(string));
         Assert.Null(actual);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeNullValueType()
+    public void ChangeToCompatibleType_NullValueForValueType()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType(null, typeof(int));
         Assert.Equal(0, actual);
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeTryParseFails()
+    public void ChangeToCompatibleType_TryParseReturnsFalse()
     {
         var ex = Assert.Throws<KeyTypeConversionException>(() => KeyTypeManipulation.ChangeToCompatibleType("not-valid", typeof(ParseOnlyType)));
         Assert.Equal(typeof(string), ex.ResolutionKeyType);
@@ -69,7 +69,7 @@ public class KeyTypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeTypeConverterAttributeCannotConvertFromFallsBackToDefaultConversion()
+    public void ChangeToCompatibleType_TypeConverterCannotConvertFrom()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType(
             15,
@@ -80,7 +80,7 @@ public class KeyTypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeTypeConverterAttributeIsInvalid()
+    public void ChangeToCompatibleType_InvalidTypeConverterAttribute()
     {
         var ex = Assert.Throws<KeyTypeConversionException>(() =>
             KeyTypeManipulation.ChangeToCompatibleType("15", typeof(int), new TypeConverterAttribute(typeof(string))));
@@ -92,7 +92,7 @@ public class KeyTypeManipulationFixture
 
     [Theory]
     [MemberData(nameof(ParsingCultures))]
-    public void ChangeToCompatibleTypeUsesInvariantCulture(CultureInfo culture)
+    public void ChangeToCompatibleType_VariousCurrentCultures(CultureInfo culture)
     {
         TestCulture.With(
             culture,
@@ -104,7 +104,7 @@ public class KeyTypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeUsesTypeConverterOnParameter()
+    public void ChangeToCompatibleType_TypeConverterOnParameter()
     {
         var ctor = typeof(HasTypeConverterAttributes).GetConstructor(new Type[] { typeof(Convertible) });
         Assert.NotNull(ctor);
@@ -115,7 +115,7 @@ public class KeyTypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleTypeUsesTypeConverterOnProperty()
+    public void ChangeToCompatibleType_TypeConverterOnProperty()
     {
         var member = typeof(HasTypeConverterAttributes).GetProperty("Property");
         Assert.NotNull(member);

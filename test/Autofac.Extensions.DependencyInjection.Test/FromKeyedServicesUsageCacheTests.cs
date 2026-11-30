@@ -10,7 +10,7 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public class FromKeyedServicesUsageCacheTests
 {
     [Fact]
-    public void RequiresFromKeyedServicesMiddlewareAttributeNotUsed()
+    public void RequiresFromKeyedServicesMiddleware_AttributeNotUsed()
     {
         var activator = GetReflectionActivator<NoFromKeyedServices>();
 
@@ -20,7 +20,7 @@ public class FromKeyedServicesUsageCacheTests
     }
 
     [Fact]
-    public void RequiresFromKeyedServicesMiddlewareAttributeUsed()
+    public void RequiresFromKeyedServicesMiddleware_AttributeUsed()
     {
         var activator = GetReflectionActivator<UsesFromKeyedServices>();
 
@@ -30,7 +30,7 @@ public class FromKeyedServicesUsageCacheTests
     }
 
     [Fact]
-    public void RequiresFromKeyedServicesMiddlewareCachesForSubsequentCalls()
+    public void RequiresFromKeyedServicesMiddleware_RepeatedCalls()
     {
         var activator = GetReflectionActivator<UsesFromKeyedServices>();
 
@@ -42,7 +42,7 @@ public class FromKeyedServicesUsageCacheTests
     }
 
     [Fact]
-    public void RequiresFromKeyedServicesMiddlewareNullActivator()
+    public void RequiresFromKeyedServicesMiddleware_NullActivator()
     {
         var ex = Assert.Throws<ArgumentNullException>(() => FromKeyedServicesUsageCache.RequiresFromKeyedServicesMiddleware(null!));
         Assert.Equal("activator", ex.ParamName);

@@ -5,10 +5,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Extensions.DependencyInjection.Test;
 
-public sealed class ServiceCollectionExtensionsTestsSplit
+public sealed class ServiceCollectionExtensionsTests
 {
     [Fact]
-    public void AddAutofacAddsAutofacServiceProviderFactoryToCollection()
+    public void AddAutofac_EmptyCollection()
     {
         var collection = new ServiceCollection();
 

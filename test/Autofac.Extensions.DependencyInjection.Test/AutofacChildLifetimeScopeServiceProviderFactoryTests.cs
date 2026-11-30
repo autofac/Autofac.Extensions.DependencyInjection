@@ -3,12 +3,12 @@
 
 namespace Autofac.Extensions.DependencyInjection.Test;
 
-public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTestsSplit
+public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
 {
     private static ILifetimeScope GetRootLifetimeScope() => new ContainerBuilder().Build();
 
     [Fact]
-    public void CreateServiceProviderThrowsWhenProvidedNullAdapter()
+    public void CreateServiceProvider_NullAdapter()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
 

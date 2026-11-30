@@ -9,7 +9,7 @@ namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 public class ServiceProviderResolutionTests
 {
     [Fact]
-    public void GetRequiredService_DependencyResolutionFails()
+    public void GetRequiredServiceThrowsInvalidOperationWhenResolutionFails()
     {
         var builder = new ContainerBuilder();
         using var provider = new AutofacServiceProvider(builder.Build());

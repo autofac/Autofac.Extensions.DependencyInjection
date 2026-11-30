@@ -6,10 +6,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
+public sealed class ChildLifetimeScopeServiceProviderFactoryTests
 {
     [Fact]
-    public void CreateBuilderReturnsNewInstance()
+    public void CreateBuilderReturnsConfigurationAdapter()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
 
@@ -19,7 +19,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderExecutesConfigurationActionWhenProvided()
+    public void CreateBuilderAppliesConfigurationAction()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope, b => b.Register(c => "Foo"));
 
@@ -36,7 +36,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderAllowsForNullConfigurationAction()
+    public void CreateBuilderAllowsNullConfigurationAction()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope, null);
 
@@ -46,7 +46,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderReturnsInstanceWithServicesPopulated()
+    public void CreateBuilderPopulatesServices()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
         var services = new ServiceCollection().AddTransient<object>();
@@ -64,7 +64,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderBuildsServiceProviderUsingAdapter()
+    public void CreateServiceProviderResolvesPopulatedServices()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
         var services = new ServiceCollection().AddTransient<object>();
@@ -86,7 +86,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderAddDepToServiceCollectionAndAddConfigurationTypesResolvable()
+    public void CreateServiceProviderResolvesServicesFromCollectionAndConfiguration()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
 
@@ -107,7 +107,7 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderAddDepToRootContainerResolvable()
+    public void CreateServiceProviderResolvesServicesFromRootScope()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScopeWithDependency<DependencyOne>(typeof(DependencyOne)));
 

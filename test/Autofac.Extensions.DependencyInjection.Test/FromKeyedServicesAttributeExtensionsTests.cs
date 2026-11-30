@@ -10,7 +10,7 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public class FromKeyedServicesAttributeExtensionsTests
 {
     [Fact]
-    public void ResolveParameterExplicitKey()
+    public void ResolveParameter_ExplicitKey()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.Explicit));
@@ -22,7 +22,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterInheritedAnyKeyUsedForCollection()
+    public void ResolveParameter_InheritedAnyKeyForCollection()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.InheritedCollection));
@@ -35,7 +35,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterInheritedAnyKeyUsedForNonCollection()
+    public void ResolveParameter_InheritedAnyKeyForNonCollection()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.Inherited));
@@ -46,7 +46,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterInheritedKey()
+    public void ResolveParameter_InheritedKey()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.Inherited));
@@ -58,7 +58,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterInheritedKeyIsNull()
+    public void ResolveParameter_InheritedKeyIsNull()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.InheritedWithDefault));
@@ -70,7 +70,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterKeyedServiceMissingAndNoDefault()
+    public void ResolveParameter_KeyedServiceMissingAndNoDefault()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.ExplicitMissingNoDefault));
@@ -82,7 +82,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterNullAttribute()
+    public void ResolveParameter_NullAttribute()
     {
         using var container = BuildContainer();
         var parameter = GetParameter(nameof(ParameterTargets.Explicit));
@@ -94,7 +94,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterNullContext()
+    public void ResolveParameter_NullContext()
     {
         var attribute = GetAttribute(nameof(ParameterTargets.Explicit));
         var parameter = GetParameter(nameof(ParameterTargets.Explicit));
@@ -106,7 +106,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterNullParameter()
+    public void ResolveParameter_NullParameter()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.Explicit));
@@ -118,7 +118,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterResolveFails()
+    public void ResolveParameter_ExplicitKeyMissingWithDefault()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.ExplicitWithDefault));
@@ -130,7 +130,7 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
-    public void ResolveParameterUnkeyedServiceMissingAndNoDefault()
+    public void ResolveParameter_UnkeyedServiceMissingAndNoDefault()
     {
         using var container = BuildContainer();
         var attribute = GetAttribute(nameof(ParameterTargets.NullKeyNoDefault));

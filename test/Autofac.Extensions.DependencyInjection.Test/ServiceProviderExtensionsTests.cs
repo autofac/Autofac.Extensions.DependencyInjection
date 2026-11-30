@@ -8,7 +8,7 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public sealed class ServiceProviderExtensionsTests
 {
     [Fact]
-    public void GetAutofacRootServiceProviderNotAutofacServiceProviderThrows()
+    public void GetAutofacRoot_NotAutofacServiceProvider()
         => Assert.Throws<InvalidOperationException>(() =>
             new ServiceCollection().BuildServiceProvider().GetAutofacRoot());
 }

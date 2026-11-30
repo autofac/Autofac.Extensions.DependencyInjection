@@ -6,10 +6,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public class AutofacServiceProviderFactoryTests
+public class ServiceProviderFactoryTests
 {
     [Fact]
-    public void CreateBuilderReturnsNewInstance()
+    public void CreateBuilderReturnsContainerBuilder()
     {
         var factory = new AutofacServiceProviderFactory();
 
@@ -19,7 +19,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderExecutesConfigurationActionWhenProvided()
+    public void CreateBuilderAppliesConfigurationAction()
     {
         var factory = new AutofacServiceProviderFactory(config => config.Register(c => "Foo"));
 
@@ -29,7 +29,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderAllowsForNullConfigurationAction()
+    public void CreateBuilderAllowsNullConfigurationAction()
     {
         var factory = new AutofacServiceProviderFactory(null);
 
@@ -39,7 +39,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderReturnsInstanceWithServicesPopulated()
+    public void CreateBuilderPopulatesServices()
     {
         var factory = new AutofacServiceProviderFactory();
         var services = new ServiceCollection();
@@ -51,7 +51,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderBuildsServiceProviderUsingContainerBuilder()
+    public void CreateServiceProviderResolvesPopulatedServices()
     {
         var factory = new AutofacServiceProviderFactory();
         var services = new ServiceCollection().AddTransient<object>();
@@ -73,7 +73,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderUsesDefaultContainerBuildOptionsWhenNotProvided()
+    public void CreateServiceProviderUsesDefaultContainerBuildOptions()
     {
         var factory = new AutofacServiceProviderFactory();
         var services = new ServiceCollection().AddSingleton("Foo");
@@ -85,7 +85,7 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderUsesContainerBuildOptionsWhenProvided()
+    public void CreateServiceProviderUsesProvidedContainerBuildOptions()
     {
         var options = ContainerBuildOptions.ExcludeDefaultModules;
         var factory = new AutofacServiceProviderFactory(options);
