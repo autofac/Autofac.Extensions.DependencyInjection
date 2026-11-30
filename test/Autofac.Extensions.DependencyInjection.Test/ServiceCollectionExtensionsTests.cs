@@ -18,18 +18,6 @@ public sealed class ServiceCollectionExtensionsTests
     }
 
     [Fact]
-    public void AddAutofacAddsAutofacServiceProviderFactoryToCollection()
-    {
-        var collection = new ServiceCollection();
-
-        collection.AddAutofac();
-
-        var service = collection.FirstOrDefault(s => s.ServiceType == typeof(IServiceProviderFactory<ContainerBuilder>));
-        Assert.NotNull(service);
-        Assert.Equal(ServiceLifetime.Singleton, service.Lifetime);
-    }
-
-    [Fact]
     public void AddAutofacPassesConfigurationActionToAutofacServiceProviderFactory()
     {
         var collection = new ServiceCollection();

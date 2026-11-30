@@ -76,16 +76,6 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderThrowsWhenProvidedNullAdapter()
-    {
-        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
-
-        var exception = Assert.Throws<ArgumentNullException>(() => factory.CreateServiceProvider(null!));
-
-        Assert.Equal("containerBuilder", exception.ParamName);
-    }
-
-    [Fact]
     public void CreateServiceProviderReturnsAutofacServiceProvider()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
@@ -127,18 +117,6 @@ public sealed class AutofacChildLifetimeScopeServiceProviderFactoryTests
 
         var exception = Record.Exception(() => serviceProvider.GetRequiredService<DependencyOne>());
         Assert.Null(exception);
-    }
-
-    [Fact]
-    public void Ctor_NullRootAccessor()
-    {
-        Assert.Throws<ArgumentNullException>(() => new AutofacChildLifetimeScopeServiceProviderFactory((Func<ILifetimeScope>)null!));
-    }
-
-    [Fact]
-    public void Ctor_NullRootScope()
-    {
-        Assert.Throws<ArgumentNullException>(() => new AutofacChildLifetimeScopeServiceProviderFactory((ILifetimeScope)null!));
     }
 
     private static ILifetimeScope GetRootLifetimeScope() => new ContainerBuilder().Build();

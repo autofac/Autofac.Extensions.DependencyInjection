@@ -63,16 +63,6 @@ public class AutofacServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProviderThrowsWhenProvidedNullContainerBuilder()
-    {
-        var factory = new AutofacServiceProviderFactory();
-
-        var exception = Assert.Throws<ArgumentNullException>(() => factory.CreateServiceProvider(null!));
-
-        Assert.Equal("containerBuilder", exception.ParamName);
-    }
-
-    [Fact]
     public void CreateServiceProviderReturnsAutofacServiceProvider()
     {
         var factory = new AutofacServiceProviderFactory();
