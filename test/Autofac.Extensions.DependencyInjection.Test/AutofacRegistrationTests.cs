@@ -181,6 +181,55 @@ public class AutofacRegistrationTests
     }
 
     [Fact]
+    public void ChildScopePopulateResolvesChildServicesFromServiceScopeFactory()
+    {
+        var rootBuilder = new ContainerBuilder();
+        rootBuilder.Populate([]);
+        var container = rootBuilder.Build();
+
+        var childServices = new ServiceCollection();
+        childServices.AddScoped<IService, Service>();
+        using var childScope = container.BeginLifetimeScope(b => b.Populate(childServices));
+
+        var scopeFactory = childScope.Resolve<IServiceScopeFactory>();
+        using var serviceScope = scopeFactory.CreateScope();
+        var service = serviceScope.ServiceProvider.GetService<IService>();
+
+        Assert.NotNull(service);
+    }
+
+    [Fact]
+    public void PopulateDoesNotAddKeyedServiceMiddlewareMoreThanOnce()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate([]);
+        builder.Populate([]);
+        var middlewareCount = 0;
+
+        // Subscribed after both Populate calls so it observes each pipeline after
+        // any middleware added by Populate's own registration handlers.
+        var isRegistered = false;
+        builder.ComponentRegistryBuilder.Registered += (_, e) =>
+        {
+            if (isRegistered)
+            {
+                return;
+            }
+
+            e.ComponentRegistration.PipelineBuilding += (_, pipeline) =>
+            {
+                middlewareCount = pipeline.Middleware.OfType<KeyedServiceMiddleware>().Count();
+            };
+
+            isRegistered = true;
+        };
+
+        _ = builder.Build();
+
+        Assert.Equal(1, middlewareCount);
+    }
+
+    [Fact]
     public void ServiceCollectionConfigurationIsRetainedInRootContainer()
     {
         var collection = new ServiceCollection();

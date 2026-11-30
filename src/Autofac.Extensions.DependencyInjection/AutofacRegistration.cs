@@ -17,6 +17,13 @@ namespace Autofac.Extensions.DependencyInjection;
 public static class AutofacRegistration
 {
     /// <summary>
+    /// Key used in <see cref="ContainerBuilder.Properties"/> to indicate that
+    /// <see cref="Populate(ContainerBuilder, IEnumerable{ServiceDescriptor}, object?)"/>
+    /// has already been called.
+    /// </summary>
+    private const string PopulatedPropertyKey = "Autofac.Extensions.DependencyInjection.Populated";
+
+    /// <summary>
     /// Populates the Autofac container builder with the set of registered service descriptors
     /// and makes <see cref="IServiceProvider"/> and <see cref="IServiceScopeFactory"/>
     /// available in the container.
@@ -90,8 +97,13 @@ public static class AutofacRegistration
             .As<IServiceScopeFactory>()
             .SingleInstance();
 
-        // Shims for keyed service compatibility.
-        builder.ComponentRegistryBuilder.Registered += AddFromKeyedServiceParameterMiddleware;
+        // Shims for keyed service compatibility. Child scopes inherit both the
+        // marker and the handler through Properties, so attach it only once.
+        if (!builder.Properties.ContainsKey(PopulatedPropertyKey))
+        {
+            builder.Properties[PopulatedPropertyKey] = true;
+            builder.ComponentRegistryBuilder.Registered += AddFromKeyedServiceParameterMiddleware;
+        }
 
         Register(builder, descriptors, lifetimeScopeTagForSingletons);
     }
