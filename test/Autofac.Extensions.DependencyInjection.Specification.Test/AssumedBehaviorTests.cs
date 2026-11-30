@@ -89,15 +89,13 @@ public abstract class AssumedBehaviorTests
     }
 
     [Fact]
-    public void ServiceProviderWillNotResolveAfterDispose()
+    public void ServiceInstancesRegisteredAreNotDisposedWhenTheProviderIsDisposed()
     {
-        // You can't resolve things from a service provider
-        // if you dispose it.
-        var services = new ServiceCollection().AddScoped<DisposeTracker>();
+        using var externalService = new DisposeTracker();
+        var services = new ServiceCollection().AddSingleton(externalService);
         var rootProvider = CreateServiceProvider(services);
-        Assert.NotNull(rootProvider.GetRequiredService<DisposeTracker>());
         ((IDisposable)rootProvider).Dispose();
-        Assert.Throws<ObjectDisposedException>(() => rootProvider.GetRequiredService<DisposeTracker>());
+        Assert.False(externalService.Disposed);
     }
 
     [Fact]
@@ -114,6 +112,18 @@ public abstract class AssumedBehaviorTests
 
         Assert.True(tracker.AsyncDisposed);
         Assert.False(tracker.SyncDisposed);
+    }
+
+    [Fact]
+    public void ServiceProviderWillNotResolveAfterDispose()
+    {
+        // You can't resolve things from a service provider
+        // if you dispose it.
+        var services = new ServiceCollection().AddScoped<DisposeTracker>();
+        var rootProvider = CreateServiceProvider(services);
+        Assert.NotNull(rootProvider.GetRequiredService<DisposeTracker>());
+        ((IDisposable)rootProvider).Dispose();
+        Assert.Throws<ObjectDisposedException>(() => rootProvider.GetRequiredService<DisposeTracker>());
     }
 
     [Fact]
@@ -173,16 +183,6 @@ public abstract class AssumedBehaviorTests
             innerScope.Dispose();
         });
         Assert.Null(exception);
-    }
-
-    [Fact]
-    public void ServiceInstancesRegisteredAreNotDisposedWhenTheProviderIsDisposed()
-    {
-        using var externalService = new DisposeTracker();
-        var services = new ServiceCollection().AddSingleton(externalService);
-        var rootProvider = CreateServiceProvider(services);
-        ((IDisposable)rootProvider).Dispose();
-        Assert.False(externalService.Disposed);
     }
 
     protected abstract IServiceProvider CreateServiceProvider(IServiceCollection serviceCollection);

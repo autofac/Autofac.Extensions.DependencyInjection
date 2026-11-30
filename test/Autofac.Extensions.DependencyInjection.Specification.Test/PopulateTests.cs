@@ -12,120 +12,6 @@ namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 public class PopulateTests
 {
     [Fact]
-    public void PopulateRegistersServiceProvider()
-    {
-        var builder = new ContainerBuilder();
-        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
-        var container = builder.Build();
-
-        container.AssertRegistered<IServiceProvider>();
-    }
-
-    [Fact]
-    public void PopulateRegistersAutofacServiceProvider()
-    {
-        var builder = new ContainerBuilder();
-        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
-        var container = builder.Build();
-
-        container.AssertImplementation<IServiceProvider, AutofacServiceProvider>();
-    }
-
-    [Fact]
-    public void ServiceProviderInstancesAreNotTracked()
-    {
-        var builder = new ContainerBuilder();
-        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
-        var container = builder.Build();
-
-        container.AssertOwnership<IServiceProvider>(InstanceOwnership.ExternallyOwned);
-    }
-
-    [Fact]
-    public void PopulateRegistersServiceScopeFactory()
-    {
-        var builder = new ContainerBuilder();
-        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
-        var container = builder.Build();
-
-        container.AssertRegistered<IServiceScopeFactory>();
-    }
-
-    [Fact]
-    public void TransientDescriptorsAreNotShared()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertLifetime<IService, CurrentScopeLifetime>();
-        container.AssertSharing<IService>(InstanceSharing.None);
-        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
-    }
-
-    [Fact]
-    public void SingletonDescriptorsAreSharedInRootScope()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertLifetime<IService, RootScopeLifetime>();
-        container.AssertSharing<IService>(InstanceSharing.Shared);
-        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
-    }
-
-    [Fact]
-    public void SingletonDescriptorsRebaseToNamedLifetimeScope()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
-        builder.Populate(new ServiceDescriptor[] { descriptor }, "MY_SCOPE");
-        var container = builder.Build();
-
-        container.AssertLifetime<IService, MatchingScopeLifetime>();
-        container.AssertSharing<IService>(InstanceSharing.Shared);
-        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
-    }
-
-    [Fact]
-    public void ScopedDescriptorsAreSharedPerScope()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Scoped);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertLifetime<IService, CurrentScopeLifetime>();
-        container.AssertSharing<IService>(InstanceSharing.Shared);
-        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
-    }
-
-    [Fact]
-    public void OpenGenericDescriptorsAreResolvable()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IList<>), typeof(List<>), ServiceLifetime.Scoped);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertRegistered<IList<IService>>();
-    }
-
-    [Fact]
-    public void FactoryDescriptorsOfferFuncRelationship()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), sp => new Service(), ServiceLifetime.Transient);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertRegistered<Func<IServiceProvider, IService>>();
-    }
-
-    [Fact]
     public void CanResolveOptionsFromChildScopeProvider()
     {
         // Issue #32: Registering options in a child scope fails to resolve IOptions<T>.
@@ -148,17 +34,6 @@ public class PopulateTests
     }
 
     [Fact]
-    public void TransientDescriptorsOfferFuncRelationship()
-    {
-        var builder = new ContainerBuilder();
-        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);
-        builder.Populate(new ServiceDescriptor[] { descriptor });
-        var container = builder.Build();
-
-        container.AssertRegistered<Func<IService>>();
-    }
-
-    [Fact]
     public void ChildScopePopulateResolvesChildServicesFromServiceScopeFactory()
     {
         var rootBuilder = new ContainerBuilder();
@@ -177,22 +52,55 @@ public class PopulateTests
     }
 
     [Fact]
-    public void ServiceCollectionConfigurationIsRetainedInRootContainer()
+    public void FactoryDescriptorsOfferFuncRelationship()
     {
-        var collection = new ServiceCollection();
-        collection.AddOptions();
-        collection.Configure<TestOptions>(options =>
-        {
-            options.Value = 5;
-        });
-
         var builder = new ContainerBuilder();
-        builder.Populate(collection);
+        var descriptor = new ServiceDescriptor(typeof(IService), sp => new Service(), ServiceLifetime.Transient);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
         var container = builder.Build();
 
-        var resolved = container.Resolve<IOptions<TestOptions>>();
-        Assert.NotNull(resolved.Value);
-        Assert.Equal(5, resolved.Value.Value);
+        container.AssertRegistered<Func<IServiceProvider, IService>>();
+    }
+
+    [Fact]
+    public void OpenGenericDescriptorsAreResolvable()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IList<>), typeof(List<>), ServiceLifetime.Scoped);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
+        var container = builder.Build();
+
+        container.AssertRegistered<IList<IService>>();
+    }
+
+    [Fact]
+    public void PopulateRegistersAutofacServiceProvider()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
+        var container = builder.Build();
+
+        container.AssertImplementation<IServiceProvider, AutofacServiceProvider>();
+    }
+
+    [Fact]
+    public void PopulateRegistersServiceProvider()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
+        var container = builder.Build();
+
+        container.AssertRegistered<IServiceProvider>();
+    }
+
+    [Fact]
+    public void PopulateRegistersServiceScopeFactory()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
+        var container = builder.Build();
+
+        container.AssertRegistered<IServiceScopeFactory>();
     }
 
     [Fact]
@@ -237,6 +145,98 @@ public class PopulateTests
         var resolved = container.Resolve<IEnumerable<string>>().ToArray();
 
         Assert.Equal(resolved, new[] { S1, S2, S3, S4 });
+    }
+
+    [Fact]
+    public void ScopedDescriptorsAreSharedPerScope()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Scoped);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
+        var container = builder.Build();
+
+        container.AssertLifetime<IService, CurrentScopeLifetime>();
+        container.AssertSharing<IService>(InstanceSharing.Shared);
+        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
+    }
+
+    [Fact]
+    public void ServiceCollectionConfigurationIsRetainedInRootContainer()
+    {
+        var collection = new ServiceCollection();
+        collection.AddOptions();
+        collection.Configure<TestOptions>(options =>
+        {
+            options.Value = 5;
+        });
+
+        var builder = new ContainerBuilder();
+        builder.Populate(collection);
+        var container = builder.Build();
+
+        var resolved = container.Resolve<IOptions<TestOptions>>();
+        Assert.NotNull(resolved.Value);
+        Assert.Equal(5, resolved.Value.Value);
+    }
+
+    [Fact]
+    public void ServiceProviderInstancesAreNotTracked()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
+        var container = builder.Build();
+
+        container.AssertOwnership<IServiceProvider>(InstanceOwnership.ExternallyOwned);
+    }
+
+    [Fact]
+    public void SingletonDescriptorsAreSharedInRootScope()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
+        var container = builder.Build();
+
+        container.AssertLifetime<IService, RootScopeLifetime>();
+        container.AssertSharing<IService>(InstanceSharing.Shared);
+        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
+    }
+
+    [Fact]
+    public void SingletonDescriptorsRebaseToNamedLifetimeScope()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Singleton);
+        builder.Populate(new ServiceDescriptor[] { descriptor }, "MY_SCOPE");
+        var container = builder.Build();
+
+        container.AssertLifetime<IService, MatchingScopeLifetime>();
+        container.AssertSharing<IService>(InstanceSharing.Shared);
+        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
+    }
+
+    [Fact]
+    public void TransientDescriptorsAreNotShared()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
+        var container = builder.Build();
+
+        container.AssertLifetime<IService, CurrentScopeLifetime>();
+        container.AssertSharing<IService>(InstanceSharing.None);
+        container.AssertOwnership<IService>(InstanceOwnership.OwnedByLifetimeScope);
+    }
+
+    [Fact]
+    public void TransientDescriptorsOfferFuncRelationship()
+    {
+        var builder = new ContainerBuilder();
+        var descriptor = new ServiceDescriptor(typeof(IService), typeof(Service), ServiceLifetime.Transient);
+        builder.Populate(new ServiceDescriptor[] { descriptor });
+        var container = builder.Build();
+
+        container.AssertRegistered<Func<IService>>();
     }
 
     private class Service : IService

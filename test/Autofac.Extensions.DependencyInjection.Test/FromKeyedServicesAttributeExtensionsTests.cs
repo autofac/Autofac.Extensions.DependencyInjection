@@ -22,6 +22,18 @@ public class FromKeyedServicesAttributeExtensionsTests
     }
 
     [Fact]
+    public void ResolveParameter_ExplicitKeyMissingWithDefault()
+    {
+        using var container = BuildContainer();
+        var attribute = GetAttribute(nameof(ParameterTargets.ExplicitWithDefault));
+        var parameter = GetParameter(nameof(ParameterTargets.ExplicitWithDefault));
+
+        var value = attribute.ResolveParameter(parameter, container, parentServiceKey: null);
+
+        Assert.Equal("fallback", value);
+    }
+
+    [Fact]
     public void ResolveParameter_InheritedAnyKeyForCollection()
     {
         using var container = BuildContainer();
@@ -115,18 +127,6 @@ public class FromKeyedServicesAttributeExtensionsTests
             attribute.ResolveParameter(null!, container, parentServiceKey: null));
 
         Assert.Equal("parameter", ex.ParamName);
-    }
-
-    [Fact]
-    public void ResolveParameter_ExplicitKeyMissingWithDefault()
-    {
-        using var container = BuildContainer();
-        var attribute = GetAttribute(nameof(ParameterTargets.ExplicitWithDefault));
-        var parameter = GetParameter(nameof(ParameterTargets.ExplicitWithDefault));
-
-        var value = attribute.ResolveParameter(parameter, container, parentServiceKey: null);
-
-        Assert.Equal("fallback", value);
     }
 
     [Fact]

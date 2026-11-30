@@ -9,9 +9,9 @@ namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 public sealed class ChildLifetimeScopeServiceProviderFactoryTests
 {
     [Fact]
-    public void CreateBuilderReturnsConfigurationAdapter()
+    public void CreateBuilderAllowsNullConfigurationAction()
     {
-        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
+        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope, null);
 
         var configurationAdapter = factory.CreateBuilder(new ServiceCollection());
 
@@ -36,16 +36,6 @@ public sealed class ChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderAllowsNullConfigurationAction()
-    {
-        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope, null);
-
-        var configurationAdapter = factory.CreateBuilder(new ServiceCollection());
-
-        Assert.NotNull(configurationAdapter);
-    }
-
-    [Fact]
     public void CreateBuilderPopulatesServices()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
@@ -64,6 +54,16 @@ public sealed class ChildLifetimeScopeServiceProviderFactoryTests
     }
 
     [Fact]
+    public void CreateBuilderReturnsConfigurationAdapter()
+    {
+        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
+
+        var configurationAdapter = factory.CreateBuilder(new ServiceCollection());
+
+        Assert.NotNull(configurationAdapter);
+    }
+
+    [Fact]
     public void CreateServiceProviderResolvesPopulatedServices()
     {
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
@@ -73,16 +73,6 @@ public sealed class ChildLifetimeScopeServiceProviderFactoryTests
         var serviceProvider = factory.CreateServiceProvider(configurationAdapter);
 
         Assert.NotNull(serviceProvider.GetService(typeof(object)));
-    }
-
-    [Fact]
-    public void CreateServiceProviderReturnsAutofacServiceProvider()
-    {
-        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
-
-        var serviceProvider = factory.CreateServiceProvider(new AutofacChildLifetimeScopeConfigurationAdapter());
-
-        Assert.IsType<AutofacServiceProvider>(serviceProvider);
     }
 
     [Fact]
@@ -117,6 +107,16 @@ public sealed class ChildLifetimeScopeServiceProviderFactoryTests
 
         var exception = Record.Exception(() => serviceProvider.GetRequiredService<DependencyOne>());
         Assert.Null(exception);
+    }
+
+    [Fact]
+    public void CreateServiceProviderReturnsAutofacServiceProvider()
+    {
+        var factory = new AutofacChildLifetimeScopeServiceProviderFactory(GetRootLifetimeScope);
+
+        var serviceProvider = factory.CreateServiceProvider(new AutofacChildLifetimeScopeConfigurationAdapter());
+
+        Assert.IsType<AutofacServiceProvider>(serviceProvider);
     }
 
     private static ILifetimeScope GetRootLifetimeScope() => new ContainerBuilder().Build();

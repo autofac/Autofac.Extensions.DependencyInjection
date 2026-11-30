@@ -30,6 +30,13 @@ public class FromKeyedServicesUsageCacheTests
     }
 
     [Fact]
+    public void RequiresFromKeyedServicesMiddleware_NullActivator()
+    {
+        var ex = Assert.Throws<ArgumentNullException>(() => FromKeyedServicesUsageCache.RequiresFromKeyedServicesMiddleware(null!));
+        Assert.Equal("activator", ex.ParamName);
+    }
+
+    [Fact]
     public void RequiresFromKeyedServicesMiddleware_RepeatedCalls()
     {
         var activator = GetReflectionActivator<UsesFromKeyedServices>();
@@ -39,13 +46,6 @@ public class FromKeyedServicesUsageCacheTests
 
         Assert.True(first);
         Assert.Equal(first, second);
-    }
-
-    [Fact]
-    public void RequiresFromKeyedServicesMiddleware_NullActivator()
-    {
-        var ex = Assert.Throws<ArgumentNullException>(() => FromKeyedServicesUsageCache.RequiresFromKeyedServicesMiddleware(null!));
-        Assert.Equal("activator", ex.ParamName);
     }
 
     private static ReflectionActivator GetReflectionActivator<T>()

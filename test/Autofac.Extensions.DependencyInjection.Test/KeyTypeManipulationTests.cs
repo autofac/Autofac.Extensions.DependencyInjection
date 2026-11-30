@@ -11,6 +11,24 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public class KeyTypeManipulationTests
 {
     [Fact]
+    public void ChangeToCompatibleType_InvalidTypeConverterAttribute()
+    {
+        var ex = Assert.Throws<KeyTypeConversionException>(() =>
+            KeyTypeManipulation.ChangeToCompatibleType("15", typeof(int), new TypeConverterAttribute(typeof(string))));
+
+        Assert.Equal(typeof(string), ex.ResolutionKeyType);
+        Assert.Equal(typeof(int), ex.AttributeKeyType);
+        Assert.IsType<InvalidOperationException>(ex.InnerException);
+    }
+
+    [Fact]
+    public void ChangeToCompatibleType_NullDestinationType()
+    {
+        var ex = Assert.Throws<ArgumentNullException>(() => KeyTypeManipulation.ChangeToCompatibleType("15", null!));
+        Assert.Equal("destinationType", ex.ParamName);
+    }
+
+    [Fact]
     public void ChangeToCompatibleType_NullMemberInfo()
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType("123", typeof(int), (System.Reflection.MemberInfo)null!);
@@ -22,28 +40,6 @@ public class KeyTypeManipulationTests
     {
         var actual = KeyTypeManipulation.ChangeToCompatibleType("123", typeof(int), (System.Reflection.ParameterInfo)null!);
         Assert.Equal(123, actual);
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_TypeWithTryParse()
-    {
-        var address = "127.0.0.1";
-        var value = KeyTypeManipulation.ChangeToCompatibleType(address, typeof(IPAddress));
-        Assert.Equal(value, IPAddress.Parse(address));
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_ValueAlreadyCompatible()
-    {
-        var actual = KeyTypeManipulation.ChangeToCompatibleType(15, typeof(int));
-        Assert.Equal(15, actual);
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_NullDestinationType()
-    {
-        var ex = Assert.Throws<ArgumentNullException>(() => KeyTypeManipulation.ChangeToCompatibleType("15", null!));
-        Assert.Equal("destinationType", ex.ParamName);
     }
 
     [Fact]
@@ -80,30 +76,6 @@ public class KeyTypeManipulationTests
     }
 
     [Fact]
-    public void ChangeToCompatibleType_InvalidTypeConverterAttribute()
-    {
-        var ex = Assert.Throws<KeyTypeConversionException>(() =>
-            KeyTypeManipulation.ChangeToCompatibleType("15", typeof(int), new TypeConverterAttribute(typeof(string))));
-
-        Assert.Equal(typeof(string), ex.ResolutionKeyType);
-        Assert.Equal(typeof(int), ex.AttributeKeyType);
-        Assert.IsType<InvalidOperationException>(ex.InnerException);
-    }
-
-    [Theory]
-    [MemberData(nameof(ParsingCultures))]
-    public void ChangeToCompatibleType_VariousCurrentCultures(CultureInfo culture)
-    {
-        TestCulture.With(
-            culture,
-            () =>
-            {
-                var actual = KeyTypeManipulation.ChangeToCompatibleType("123.456", typeof(double));
-                Assert.Equal(123.456, actual);
-            });
-    }
-
-    [Fact]
     public void ChangeToCompatibleType_TypeConverterOnParameter()
     {
         var ctor = typeof(HasTypeConverterAttributes).GetConstructor(new Type[] { typeof(Convertible) });
@@ -122,6 +94,34 @@ public class KeyTypeManipulationTests
         var actual = KeyTypeManipulation.ChangeToCompatibleType("25", typeof(Convertible), member) as Convertible;
         Assert.NotNull(actual);
         Assert.Equal(25, actual.Value);
+    }
+
+    [Fact]
+    public void ChangeToCompatibleType_TypeWithTryParse()
+    {
+        var address = "127.0.0.1";
+        var value = KeyTypeManipulation.ChangeToCompatibleType(address, typeof(IPAddress));
+        Assert.Equal(value, IPAddress.Parse(address));
+    }
+
+    [Fact]
+    public void ChangeToCompatibleType_ValueAlreadyCompatible()
+    {
+        var actual = KeyTypeManipulation.ChangeToCompatibleType(15, typeof(int));
+        Assert.Equal(15, actual);
+    }
+
+    [Theory]
+    [MemberData(nameof(ParsingCultures))]
+    public void ChangeToCompatibleType_VariousCurrentCultures(CultureInfo culture)
+    {
+        TestCulture.With(
+            culture,
+            () =>
+            {
+                var actual = KeyTypeManipulation.ChangeToCompatibleType("123.456", typeof(double));
+                Assert.Equal(123.456, actual);
+            });
     }
 
     public static IEnumerable<object[]> ParsingCultures()

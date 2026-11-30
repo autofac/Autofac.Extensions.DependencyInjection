@@ -8,16 +8,6 @@ namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 public sealed class AddAutofacTests
 {
     [Fact]
-    public void AddAutofacReturnsProvidedServiceCollection()
-    {
-        var collection = new ServiceCollection();
-
-        var returnedCollection = collection.AddAutofac();
-
-        Assert.Same(collection, returnedCollection);
-    }
-
-    [Fact]
     public void AddAutofacAppliesConfigurationAction()
     {
         var collection = new ServiceCollection();
@@ -29,5 +19,15 @@ public sealed class AddAutofacTests
         Assert.NotNull(factory);
         var builder = factory.CreateBuilder(collection);
         Assert.Equal("Foo", builder.Build().Resolve<string>());
+    }
+
+    [Fact]
+    public void AddAutofacReturnsProvidedServiceCollection()
+    {
+        var collection = new ServiceCollection();
+
+        var returnedCollection = collection.AddAutofac();
+
+        Assert.Same(collection, returnedCollection);
     }
 }

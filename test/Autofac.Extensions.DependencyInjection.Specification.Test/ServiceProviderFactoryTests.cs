@@ -9,9 +9,23 @@ namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 public class ServiceProviderFactoryTests
 {
     [Fact]
-    public void CreateBuilderReturnsContainerBuilder()
+    public void CanProvideContainerBuildOptionsAndConfigurationAction()
     {
-        var factory = new AutofacServiceProviderFactory();
+        var factory = new AutofacServiceProviderFactory(
+            ContainerBuildOptions.ExcludeDefaultModules,
+            config => config.Register(c => "Foo"));
+        var builder = factory.CreateBuilder(new ServiceCollection());
+
+        var serviceProvider = factory.CreateServiceProvider(builder);
+
+        Assert.NotNull(serviceProvider.GetService<string>());
+        Assert.Null(serviceProvider.GetService<Lazy<string>>());
+    }
+
+    [Fact]
+    public void CreateBuilderAllowsNullConfigurationAction()
+    {
+        var factory = new AutofacServiceProviderFactory(null);
 
         var builder = factory.CreateBuilder(new ServiceCollection());
 
@@ -29,16 +43,6 @@ public class ServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateBuilderAllowsNullConfigurationAction()
-    {
-        var factory = new AutofacServiceProviderFactory(null);
-
-        var builder = factory.CreateBuilder(new ServiceCollection());
-
-        Assert.NotNull(builder);
-    }
-
-    [Fact]
     public void CreateBuilderPopulatesServices()
     {
         var factory = new AutofacServiceProviderFactory();
@@ -48,6 +52,16 @@ public class ServiceProviderFactoryTests
         var builder = factory.CreateBuilder(services);
 
         Assert.True(builder.Build().IsRegistered<object>());
+    }
+
+    [Fact]
+    public void CreateBuilderReturnsContainerBuilder()
+    {
+        var factory = new AutofacServiceProviderFactory();
+
+        var builder = factory.CreateBuilder(new ServiceCollection());
+
+        Assert.NotNull(builder);
     }
 
     [Fact]
@@ -94,20 +108,6 @@ public class ServiceProviderFactoryTests
 
         var serviceProvider = factory.CreateServiceProvider(builder);
 
-        Assert.Null(serviceProvider.GetService<Lazy<string>>());
-    }
-
-    [Fact]
-    public void CanProvideContainerBuildOptionsAndConfigurationAction()
-    {
-        var factory = new AutofacServiceProviderFactory(
-            ContainerBuildOptions.ExcludeDefaultModules,
-            config => config.Register(c => "Foo"));
-        var builder = factory.CreateBuilder(new ServiceCollection());
-
-        var serviceProvider = factory.CreateServiceProvider(builder);
-
-        Assert.NotNull(serviceProvider.GetService<string>());
         Assert.Null(serviceProvider.GetService<Lazy<string>>());
     }
 }

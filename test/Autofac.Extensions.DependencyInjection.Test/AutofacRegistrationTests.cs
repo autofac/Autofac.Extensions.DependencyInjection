@@ -8,28 +8,6 @@ namespace Autofac.Extensions.DependencyInjection.Test;
 public class AutofacRegistrationTests
 {
     [Fact]
-    public void Populate_NullBuilder()
-    {
-        Assert.Throws<ArgumentNullException>(() => AutofacRegistration.Populate(null!, Enumerable.Empty<ServiceDescriptor>()));
-    }
-
-    [Fact]
-    public void Populate_NullDescriptors()
-    {
-        Assert.Throws<ArgumentNullException>(() => new ContainerBuilder().Populate(null!));
-    }
-
-    [Fact]
-    public void Populate_EmptyDescriptors()
-    {
-        var builder = new ContainerBuilder();
-        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
-        var container = builder.Build();
-
-        container.AssertImplementation<IServiceScopeFactory, AutofacServiceScopeFactory>();
-    }
-
-    [Fact]
     public void Populate_CalledTwice()
     {
         var builder = new ContainerBuilder();
@@ -58,5 +36,27 @@ public class AutofacRegistrationTests
         _ = builder.Build();
 
         Assert.Equal(1, middlewareCount);
+    }
+
+    [Fact]
+    public void Populate_EmptyDescriptors()
+    {
+        var builder = new ContainerBuilder();
+        builder.Populate(Enumerable.Empty<ServiceDescriptor>());
+        var container = builder.Build();
+
+        container.AssertImplementation<IServiceScopeFactory, AutofacServiceScopeFactory>();
+    }
+
+    [Fact]
+    public void Populate_NullBuilder()
+    {
+        Assert.Throws<ArgumentNullException>(() => AutofacRegistration.Populate(null!, Enumerable.Empty<ServiceDescriptor>()));
+    }
+
+    [Fact]
+    public void Populate_NullDescriptors()
+    {
+        Assert.Throws<ArgumentNullException>(() => new ContainerBuilder().Populate(null!));
     }
 }
