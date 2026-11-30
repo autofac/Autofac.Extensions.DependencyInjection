@@ -4,17 +4,17 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Specification;
 
-namespace Autofac.Extensions.DependencyInjection.Test.Specification;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
-public class ChildScopeFactoryKeyedSpecificationTests : KeyedDependencyInjectionSpecificationTests
+public class ChildScopeFactorySpecificationTests : DependencyInjectionSpecificationTests
 {
-    public override bool SupportsIServiceProviderIsKeyedService => true;
+    public override bool SupportsIServiceProviderIsService => true;
 
-    protected override IServiceProvider CreateServiceProvider(IServiceCollection collection)
+    protected override IServiceProvider CreateServiceProvider(IServiceCollection serviceCollection)
     {
         var container = new ContainerBuilder().Build();
         var rootScope = container.BeginLifetimeScope();
         var factory = new AutofacChildLifetimeScopeServiceProviderFactory(() => rootScope);
-        return factory.CreateServiceProvider(factory.CreateBuilder(collection));
+        return factory.CreateServiceProvider(factory.CreateBuilder(serviceCollection));
     }
 }

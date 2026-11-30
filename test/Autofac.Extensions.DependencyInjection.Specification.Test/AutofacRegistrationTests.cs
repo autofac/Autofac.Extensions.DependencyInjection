@@ -7,7 +7,7 @@ using Autofac.Core.Lifetime;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace Autofac.Extensions.DependencyInjection.Test;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 public class AutofacRegistrationTests
 {

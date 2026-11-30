@@ -4,7 +4,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using MicrosoftServiceKey = Microsoft.Extensions.DependencyInjection.ServiceKeyAttribute;
 
-namespace Autofac.Extensions.DependencyInjection.Test;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 public class KeyedServiceTests
 {

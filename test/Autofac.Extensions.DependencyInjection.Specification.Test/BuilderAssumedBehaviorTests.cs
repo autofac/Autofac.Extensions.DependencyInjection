@@ -3,7 +3,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Extensions.DependencyInjection.Test.Specification;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 public class BuilderAssumedBehaviorTests : AssumedBehaviorTests
 {

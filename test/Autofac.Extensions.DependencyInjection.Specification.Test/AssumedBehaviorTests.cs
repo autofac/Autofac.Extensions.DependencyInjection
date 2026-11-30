@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Extensions.DependencyInjection.Test.Specification;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 /// <summary>
 /// Additional tests to illustrate undocumented yet assumed behaviors in

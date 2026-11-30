@@ -3,7 +3,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Extensions.DependencyInjection.Test;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 // Most of the functionality is verified via the specification tests. These are some extras for error handling, etc.
 public class ServiceProviderResolutionTests

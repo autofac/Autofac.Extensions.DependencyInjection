@@ -4,7 +4,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Specification;
 
-namespace Autofac.Extensions.DependencyInjection.Test.Specification;
+namespace Autofac.Extensions.DependencyInjection.Specification.Test;
 
 public class BuilderKeyedSpecificationTests : KeyedDependencyInjectionSpecificationTests
 {
