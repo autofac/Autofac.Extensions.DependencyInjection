@@ -16,6 +16,13 @@ namespace Autofac.Extensions.DependencyInjection;
 /// </summary>
 public static class AutofacRegistration
 {
+    // Shared by every registration so Populate does not allocate a closure and delegate per component.
+    private static readonly EventHandler<IResolvePipelineBuilder> _useFromKeyedServicesParameterMiddleware =
+        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
+
+    private static readonly EventHandler<IResolvePipelineBuilder> _useWithoutFromKeyedServicesParameterMiddleware =
+        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithoutFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
+
     /// <summary>
     /// Key used in <see cref="ContainerBuilder.Properties"/> to indicate that
     /// <see cref="Populate(ContainerBuilder, IEnumerable{ServiceDescriptor}, object?)"/>
@@ -114,7 +121,7 @@ public static class AutofacRegistration
     /// </summary>
     private static void AddFromKeyedServiceParameterMiddleware(object? sender, ComponentRegisteredEventArgs e)
     {
-        var needFromKeyedServiceParameter = false;
+        bool needFromKeyedServiceParameter;
 
         // We can optimize quite significantly in the case where we are using
         // the reflection activator. In that state we can inspect the
@@ -147,17 +154,9 @@ public static class AutofacRegistration
             needFromKeyedServiceParameter = true;
         }
 
-        e.ComponentRegistration.PipelineBuilding += (sender, pipeline) =>
-        {
-            if (needFromKeyedServiceParameter)
-            {
-                pipeline.Use(KeyedServiceMiddleware.InstanceWithFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
-            }
-            else
-            {
-                pipeline.Use(KeyedServiceMiddleware.InstanceWithoutFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
-            }
-        };
+        e.ComponentRegistration.PipelineBuilding += needFromKeyedServiceParameter
+            ? _useFromKeyedServicesParameterMiddleware
+            : _useWithoutFromKeyedServicesParameterMiddleware;
     }
 
     /// <summary>
