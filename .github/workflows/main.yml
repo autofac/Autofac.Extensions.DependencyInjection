@@ -22,6 +22,7 @@ jobs:
     secrets: inherit
     with:
       solution: Autofac.Extensions.DependencyInjection.sln
+      dotnet-version: 10.0.x
 
   # nuget.org Trusted Publishing only trusts a workflow file in the repository
   # being built, so this push can't live in the shared workflow.
