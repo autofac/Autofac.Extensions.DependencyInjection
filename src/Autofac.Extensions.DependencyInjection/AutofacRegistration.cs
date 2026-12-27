@@ -16,19 +16,19 @@ namespace Autofac.Extensions.DependencyInjection;
 /// </summary>
 public static class AutofacRegistration
 {
-    // Shared by every registration so Populate does not allocate a closure and delegate per component.
-    private static readonly EventHandler<IResolvePipelineBuilder> _useFromKeyedServicesParameterMiddleware =
-        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
-
-    private static readonly EventHandler<IResolvePipelineBuilder> _useWithoutFromKeyedServicesParameterMiddleware =
-        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithoutFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
-
     /// <summary>
     /// Key used in <see cref="ContainerBuilder.Properties"/> to indicate that
     /// <see cref="Populate(ContainerBuilder, IEnumerable{ServiceDescriptor}, object?)"/>
     /// has already been called.
     /// </summary>
     private const string PopulatedPropertyKey = "Autofac.Extensions.DependencyInjection.Populated";
+
+    // Shared by every registration so Populate does not allocate a closure and delegate per component.
+    private static readonly EventHandler<IResolvePipelineBuilder> _useFromKeyedServicesParameterMiddleware =
+        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
+
+    private static readonly EventHandler<IResolvePipelineBuilder> _useWithoutFromKeyedServicesParameterMiddleware =
+        static (_, pipeline) => pipeline.Use(KeyedServiceMiddleware.InstanceWithoutFromKeyedServicesParameter, MiddlewareInsertionMode.StartOfPhase);
 
     /// <summary>
     /// Populates the Autofac container builder with the set of registered service descriptors
