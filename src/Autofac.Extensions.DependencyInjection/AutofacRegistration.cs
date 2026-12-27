@@ -177,7 +177,7 @@ public static class AutofacRegistration
         // If it's keyed, the service key won't be null. A null key results in it _not_ being a keyed service.
         if (descriptor.IsKeyedService)
         {
-            var key = descriptor.ServiceKey!;
+            var key = descriptor.ServiceKey;
             if (key.Equals(Microsoft.Extensions.DependencyInjection.KeyedService.AnyKey))
             {
                 key = Autofac.Core.KeyedService.AnyKey;
