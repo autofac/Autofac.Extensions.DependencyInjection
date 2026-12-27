@@ -3,25 +3,6 @@
     {
       "args": [
       ],
-      "cwd": "${workspaceFolder}/test/Integration.Net8",
-      "env": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      },
-      "name": "Launch .NET 8 Integration Site",
-      "preLaunchTask": "build",
-      "program": "${workspaceFolder}/test/Integration.Net8/bin/Debug/net8.0/Integration.Net8.dll",
-      "request": "launch",
-      "serverReadyAction": {
-        "action": "openExternally",
-        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
-        "uriFormat": "%s/date"
-      },
-      "stopAtEntry": false,
-      "type": "coreclr"
-    },
-    {
-      "args": [
-      ],
       "cwd": "${workspaceFolder}/test/Integration.Net10",
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development"
